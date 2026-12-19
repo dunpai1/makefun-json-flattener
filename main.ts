@@ -5,6 +5,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 const quoteNeeded = /[",\r\n]/;
 const doubleQuote = /"/g;
 
+// RFC4180 quoting.
 function csv(text) {
   return quoteNeeded.test(text)
     ? '"' + text.replace(doubleQuote, '""') + '"'
