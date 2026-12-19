@@ -1,4 +1,4 @@
-// make.fun 参赛入口。
+// make.fun entry: fastest nested JSON flattener.
 import { readFileSync, writeFileSync } from 'node:fs';
 
 // Keep this test non-global so repeated calls do not advance lastIndex.
