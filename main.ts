@@ -1,5 +1,6 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 
+// Keep this test non-global so repeated calls do not advance lastIndex.
 const quoteNeeded = /[",\r\n]/;
 const doubleQuote = /"/g;
 
@@ -77,6 +78,8 @@ function convert(rows) {
     let keys = Object.keys(object);
     let index = 0;
     let prefix = '';
+    // Store only present fields as (column ID, CSV text) pairs; missing
+    // columns stay implicit until the shared output cells are populated.
     const flat = [];
 
     for (;;) {
