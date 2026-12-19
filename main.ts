@@ -1,3 +1,4 @@
+// make.fun 参赛入口。
 import { readFileSync, writeFileSync } from 'node:fs';
 
 // Keep this test non-global so repeated calls do not advance lastIndex.
